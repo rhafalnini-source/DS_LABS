@@ -24,7 +24,46 @@ private int size=0;
         if(isEmpty())return null;
         return header.getNext().getData();
     }
-
+    private void addBetween(Node<E> p , E data , Node<E>n){
+        Node<E> newNode=new Node(p,data,n);
+        p.setNext(newNode);
+        p.setPrev(newNode);
+        size++;
+    }
+    public void addFirst(E data){
+        addBetween(header,data,header.getNext());
+    }
+    public void addLast(E data){
+        addBetween(trailer.getPrev(),data,trailer);
+    }
+    private E remove(Node<E> deletedNode){
+        if(isEmpty())return null;
+        E delete=deletedNode.getData();
+        Node<E> p=deletedNode.getPrev();
+        Node<E> n=deletedNode.getNext();
+        p.setNext(n);
+        n.setPrev(p);
+        size--;
+        return delete;
+    }
+    public E removeFirst(){
+        return remove(header.getNext());
+    }
+    public E removeLast(){
+        return remove(trailer.getPrev());
+    }
+    public void display(){
+        if(!isEmpty()){
+            System.out.print("null<-->header<-->");
+            Node<E> temp=header.getNext();
+            while(temp!=trailer){
+                System.out.print(temp.getData()+"<-->");
+                temp=temp.getNext();
+            }
+            System.out.println("trailer-->null");
+        }
+        else System.out.println("List is empty");
+    }
 
     class Node<E>{
     private Node<E> prev;
